@@ -4,3 +4,4 @@ watchtower_base_dir: "{{ docker_base_dir }}/{{ watchtower_instances[inventory_ho
 watchtower_schedule: "0 0 4 * * *"
 watchtower_monitor_only: true
 watchtower_cleanup: true
+watchtower_label_take_precedence: true

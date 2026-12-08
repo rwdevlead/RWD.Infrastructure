@@ -1,5 +1,5 @@
 ---
 pulse_image: "rcourtman/pulse"
-pulse_tag: latest
+pulse_tag: "6.10"
 pulse_base_dir: "{{ docker_base_dir }}/{{ pulse_instance.container }}"
 pulse_data_dir: "{{ docker_base_mnt }}/{{ pulse_instance.container }}"

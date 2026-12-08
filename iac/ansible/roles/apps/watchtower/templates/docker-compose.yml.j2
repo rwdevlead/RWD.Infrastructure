@@ -6,18 +6,15 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     command:
-{% if watchtower_cleanup %}
-      - "--cleanup"
-{% endif %}
       - "--label-enable"
-{% if watchtower_monitor_only %}
-      - "--monitor-only"
-{% endif %}
       - "--schedule"
       - "{{ watchtower_schedule }}"
     environment:
       TZ: "{{ shared_timezone }}"
       DOCKER_API_VERSION: "{{ shared_docker_api_version }}"
+      WATCHTOWER_CLEANUP: "{{ watchtower_cleanup | string | lower }}"
+      WATCHTOWER_MONITOR_ONLY: "{{ watchtower_monitor_only | string | lower }}"
+      WATCHTOWER_LABEL_TAKE_PRECEDENCE: "{{ watchtower_label_take_precedence | string | lower }}"
       WATCHTOWER_NOTIFICATIONS: "email"
       WATCHTOWER_NOTIFICATION_EMAIL_FROM: "{{ watchtower_instances[inventory_hostname].email }}"
       WATCHTOWER_NOTIFICATION_EMAIL_TO: "{{ mailrise.email }}"

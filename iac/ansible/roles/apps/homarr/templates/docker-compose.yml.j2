@@ -18,6 +18,7 @@ services:
       - "traefik.http.routers.homarr.tls=true"
       - "traefik.http.services.homarr.loadbalancer.server.port={{ homarr.port }}"
       - "com.centurylinklabs.watchtower.enable=true"
+      - "com.centurylinklabs.watchtower.monitor-only=false"
     networks:
       - traefik
 
