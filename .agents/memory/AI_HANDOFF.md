@@ -61,6 +61,7 @@ Steps 1–6, inline comment cleanup, NUT `diff: false` suppression, IaC bug-fix/
 | Update Pulse (`make pulse`) | Complete | Preserved `/mnt/docker/pulse-d02` (`1000:1000`, `0700`) permissions, added running-state assertion and `docker/image_cleanup`, deployed on `dev-docker-02` (`failed=0`, zero drift; PR #31) |
 | Update Homarr (`make homarr`) | Complete | Migrated `/opt/docker/homarr-d02/{db,redis,trusted-certificates}` to `/mnt/docker/homarr-d02`, added `pull: always`, running-state assertion, and `docker/image_cleanup`, deployed on `dev-docker-02` (`failed=0`, zero drift; PR #32) |
 | Clean up stale Docker host directories | Complete | Removed legacy `/opt/docker` and `/mnt/docker` directories on `dev-docker-02` and `prod-docker-01` so every directory maps 1-to-1 to an active service |
+| Update Watchtower auto-update policy & pin Pulse / Uptime Kuma | Complete | Set Watchtower env vars (`MONITOR_ONLY`, `LABEL_TAKE_PRECEDENCE`, `CLEANUP`), opted `homarr-d02` into auto-updates, pinned `pulse-d02` to `6.10` and `uptime-kuma-p01` to `2.5.12`; deployed and verified healthy |
 | Review use of CODEOWNERS and branch protection for `home-assistant-config` | Pending | Revisit after initial push to `rwdevlead/home-assistant-config` |
 
 ## Step 1 Resolved Decisions
@@ -93,6 +94,7 @@ Steps 1–6, inline comment cleanup, NUT `diff: false` suppression, IaC bug-fix/
 - Updated and deployed `nebula-sync` (`make nebula`), `uptime-kuma` (`make uptime-kuma`), `portainer-agent` (`make portainer-agent`), `portainer` (`make portainer`), `pulse` (`make pulse`), and `homarr` (`make homarr`) across `prod-docker-01` and `dev-docker-02`, migrating `portainer-d02` and `homarr-d02` persistent data to `/mnt/docker/` and verifying zero drift on all targets (PRs #27–#32 merged).
 - Cleaned up stale/legacy directories under `/opt/docker` and `/mnt/docker` on both `dev-docker-02` and `prod-docker-01`.
 - Provisioned blank private repository `rwdevlead/home-assistant-config` (`auto_init = false`) via [home-assistant-config.tf](iac/terraform/environments/github/rwdevlead/home-assistant-config.tf) and `make apply TARGET=github/rwdevlead` on branch `feat/home-assistant-config-repo` (noted pre-existing `codeowners_numpicker` `master`/`main` 404 drift).
+- Updated Watchtower (`WATCHTOWER_MONITOR_ONLY=true`, `WATCHTOWER_LABEL_TAKE_PRECEDENCE=true`, `WATCHTOWER_CLEANUP=true`), opted `homarr-d02` into auto-updates (`com.centurylinklabs.watchtower.monitor-only=false`), pinned `pulse-d02` to `6.10` and `uptime-kuma-p01` to `2.5.12`, and deployed/verified all containers healthy.
 
 ## Immediate Next Action
 1. Review use of CODEOWNERS and branch protection for `home-assistant-config` after the initial push to `rwdevlead/home-assistant-config`.
