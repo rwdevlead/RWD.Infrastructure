@@ -19,7 +19,7 @@ Deploys the primary Portainer CE server via Docker Compose on `dev-docker-02`, e
 | Variable | Description | Default |
 | :--- | :--- | :--- |
 | `portainer_image` | Docker image repository | `"portainer/portainer-ce"` |
-| `portainer_tag` | Docker image tag | `"latest"` |
+| `portainer_tag` | Docker image tag | `"lts"` |
 | `portainer_base_dir` | Host directory for `docker-compose.yml` | `"{{ docker_base_dir }}/{{ portainer_instance.container }}"` |
 | `portainer_data_dir` | Persistent data directory mounted to `/data` | `"{{ docker_base_mnt }}/{{ portainer_instance.container }}"` |
 | `portainer_watchtower_enable` | Watchtower label value | `"true"` |

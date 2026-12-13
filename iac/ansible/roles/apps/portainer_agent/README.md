@@ -18,6 +18,8 @@ Deploys the Portainer Agent container via Docker Compose on hosts in the `portai
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
+| `portainer_agent_image` | Docker image repository | `"portainer/agent"` |
+| `portainer_agent_tag` | Docker image tag | `"lts"` |
 | `portainer_agent_dir` | Host directory for `docker-compose.yml` | `"{{ docker_base_dir }}/portainer-agent"` |
 | `portainer_agent_port` | Host port mapped to container port `9001` | `9001` |
 | `portainer_agent_secret` | Shared agent authentication secret | `"{{ secrets.ansible.portainer.AGENT_SECRET }}"` |
@@ -73,5 +75,5 @@ make portainer-agent
 
 ## Notes
 
-- Runs `portainer/agent:latest` (`pull: always`) with `restart: always`, exposing `{{ portainer_agent_port }}:9001`, mounting `/var/run/docker.sock` and `/var/lib/docker/volumes`, and asserting the container reaches `running` state.
+- Runs `{{ portainer_agent_image }}:{{ portainer_agent_tag }}` (`pull: always`) with `restart: always`, exposing `{{ portainer_agent_port }}:9001`, mounting `/var/run/docker.sock` and `/var/lib/docker/volumes`, and asserting the container reaches `running` state.
 - Renders `AGENT_SECRET` into `{{ portainer_agent_dir }}/.env` (`mode: "0600"`, `diff: false`) and references `${AGENT_SECRET}` in `docker-compose.yml` (`mode: "0644"`).

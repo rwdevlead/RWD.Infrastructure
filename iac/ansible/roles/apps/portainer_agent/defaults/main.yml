@@ -1,4 +1,6 @@
 ---
+portainer_agent_image: "portainer/agent"
+portainer_agent_tag: "lts"
 portainer_agent_dir: "{{ docker_base_dir }}/portainer-agent"
 portainer_agent_port: 9001
 portainer_agent_secret: "{{ secrets.ansible.portainer.AGENT_SECRET }}"

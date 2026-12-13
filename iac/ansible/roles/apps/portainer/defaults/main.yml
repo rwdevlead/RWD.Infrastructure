@@ -1,6 +1,6 @@
 ---
 portainer_image: "portainer/portainer-ce"
-portainer_tag: "latest"
+portainer_tag: "lts"
 
 portainer_base_dir: "{{ docker_base_dir }}/{{ portainer_instance.container }}"
 portainer_data_dir: "{{ docker_base_mnt }}/{{ portainer_instance.container }}"

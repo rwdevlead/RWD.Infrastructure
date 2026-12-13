@@ -1,6 +1,6 @@
 services:
   agent:
-    image: portainer/agent:latest
+    image: {{ portainer_agent_image }}:{{ portainer_agent_tag }}
     container_name: {{ portainer_agents[inventory_hostname].name }}
     restart: always
     environment:
