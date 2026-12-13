@@ -62,6 +62,7 @@ Steps 1–6, inline comment cleanup, NUT `diff: false` suppression, IaC bug-fix/
 | Update Homarr (`make homarr`) | Complete | Migrated `/opt/docker/homarr-d02/{db,redis,trusted-certificates}` to `/mnt/docker/homarr-d02`, added `pull: always`, running-state assertion, and `docker/image_cleanup`, deployed on `dev-docker-02` (`failed=0`, zero drift; PR #32) |
 | Clean up stale Docker host directories | Complete | Removed legacy `/opt/docker` and `/mnt/docker` directories on `dev-docker-02` and `prod-docker-01` so every directory maps 1-to-1 to an active service |
 | Update Watchtower auto-update policy & pin Pulse / Uptime Kuma | Complete | Set Watchtower env vars (`MONITOR_ONLY`, `LABEL_TAKE_PRECEDENCE`, `CLEANUP`), opted `homarr-d02` into auto-updates, pinned `pulse-d02` to `6.10` and `uptime-kuma-p01` to `2.5.12`; deployed and verified healthy |
+| Switch Portainer and Portainer Agent to `lts` | Complete | Updated `apps/portainer` and `apps/portainer_agent` to `lts` tag, verified with `make portainer-check` / `make portainer-agent-check`, and deployed cleanly on `dev-docker-02` and `prod-docker-01` (`failed=0`) |
 | Review use of CODEOWNERS and branch protection for `home-assistant-config` | Pending | Revisit after initial push to `rwdevlead/home-assistant-config` |
 
 ## Step 1 Resolved Decisions
@@ -95,6 +96,7 @@ Steps 1–6, inline comment cleanup, NUT `diff: false` suppression, IaC bug-fix/
 - Cleaned up stale/legacy directories under `/opt/docker` and `/mnt/docker` on both `dev-docker-02` and `prod-docker-01`.
 - Provisioned blank private repository `rwdevlead/home-assistant-config` (`auto_init = false`) via [home-assistant-config.tf](iac/terraform/environments/github/rwdevlead/home-assistant-config.tf) and `make apply TARGET=github/rwdevlead` on branch `feat/home-assistant-config-repo` (noted pre-existing `codeowners_numpicker` `master`/`main` 404 drift).
 - Updated Watchtower (`WATCHTOWER_MONITOR_ONLY=true`, `WATCHTOWER_LABEL_TAKE_PRECEDENCE=true`, `WATCHTOWER_CLEANUP=true`), opted `homarr-d02` into auto-updates (`com.centurylinklabs.watchtower.monitor-only=false`), pinned `pulse-d02` to `6.10` and `uptime-kuma-p01` to `2.5.12`, and deployed/verified all containers healthy.
+- Switched `apps/portainer` (`portainer/portainer-ce:lts`) and `apps/portainer_agent` (`portainer/agent:lts`) from `latest` to `lts` on branch `chore/portainer-lts`, parameterized `portainer_agent_image`/`portainer_agent_tag`, updated role READMEs, and deployed cleanly to `dev-docker-02` and `prod-docker-01` (`failed=0`).
 
 ## Immediate Next Action
 1. Review use of CODEOWNERS and branch protection for `home-assistant-config` after the initial push to `rwdevlead/home-assistant-config`.
