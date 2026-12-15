@@ -4,6 +4,7 @@ module "winemakerssoftware" {
   repository_name = "Winemakerssoftware"
   description     = "Winemakers Software Website - ${local.managed_by}"
   visibility      = "public"
+  archived        = true
 
   topics          = ["mvc", "aspnetcore", "csharp", "net6", "pwa", "css"]
   has_issues      = local.repo_features.has_issues
@@ -13,30 +14,32 @@ module "winemakerssoftware" {
   has_discussions = local.repo_features.has_discussions
 }
 
-module "codeowners_winemakerssoftware" {
-  source = "../../../modules/github/github-codeowners"
+# uncomment from here down if unarchiving.
 
-  repository   = module.winemakerssoftware.repository_name
-  branch       = "master"
-  github_owner = local.github_owner
-  owners       = [local.github_owner]
-
-  # Ensure the repository and initial branch exist before committing .github/CODEOWNERS
-  depends_on = [module.winemakerssoftware]
-}
-
-module "branch_protection_winemakerssoftware" {
-  source = "../../../modules/github/github-branch-protection"
-
-  repository_id = module.winemakerssoftware.repository_id
-  branch        = "master"
-
-  github_owner = local.github_owner
-
-  enforce_admins                  = local.branch_protection_settings.enforce_admins
-  require_code_owner_reviews      = local.branch_protection_settings.require_code_owner_reviews
-  required_approving_review_count = local.branch_protection_settings.required_approving_review_count
-
-  # Require CODEOWNERS file before enabling require_code_owner_reviews on the branch
-  depends_on = [module.codeowners_winemakerssoftware]
-}
+# module "codeowners_winemakerssoftware" {
+#   source = "../../../modules/github/github-codeowners"
+#
+#   repository   = module.winemakerssoftware.repository_name
+#   branch       = "master"
+#   github_owner = local.github_owner
+#   owners       = [local.github_owner]
+#
+#   # Ensure the repository and initial branch exist before committing .github/CODEOWNERS
+#   depends_on = [module.winemakerssoftware]
+# }
+#
+# module "branch_protection_winemakerssoftware" {
+#   source = "../../../modules/github/github-branch-protection"
+#
+#   repository_id = module.winemakerssoftware.repository_id
+#   branch        = "master"
+#
+#   github_owner = local.github_owner
+#
+#   enforce_admins                  = local.branch_protection_settings.enforce_admins
+#   require_code_owner_reviews      = local.branch_protection_settings.require_code_owner_reviews
+#   required_approving_review_count = local.branch_protection_settings.required_approving_review_count
+#
+#   # Require CODEOWNERS file before enabling require_code_owner_reviews on the branch
+#   depends_on = [module.codeowners_winemakerssoftware]
+# }
