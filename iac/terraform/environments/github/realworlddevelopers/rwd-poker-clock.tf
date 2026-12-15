@@ -5,7 +5,7 @@ module "rwd_poker_clock" {
   description     = "Poker clock application - ${local.managed_by}"
   visibility      = "public"
 
-  topics          = ["app"]
+  topics          = ["reactjs", "typescript", "vite", "tailwindcss", "pwa", "app"]
   has_issues      = local.repo_features.has_issues
   has_projects    = local.repo_features.has_projects
   has_wiki        = local.repo_features.has_wiki
