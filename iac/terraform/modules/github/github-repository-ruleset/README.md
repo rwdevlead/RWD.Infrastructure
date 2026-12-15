@@ -54,6 +54,8 @@ module "ruleset_example" {
 | strict_required_status_checks_policy | Require branches to be up to date before merging                    | `bool`         | `true`                    | no       |
 | required_status_check_contexts       | List of required status check context names                         | `list(string)` | `[]`                      | no       |
 | required_code_scanning_tools         | List of required code scanning tools and alert thresholds           | `list(object)` | `[]`                      | no       |
+| can_approve_pull_request_reviews     | Allow GitHub Actions to approve PR reviews (creates resource)       | `bool`         | `false`                   | no       |
+| default_workflow_permissions         | Default `GITHUB_TOKEN` workflow permissions (`read` or `write`)     | `string`       | `"read"`                  | no       |
 
 ## Outputs
 
