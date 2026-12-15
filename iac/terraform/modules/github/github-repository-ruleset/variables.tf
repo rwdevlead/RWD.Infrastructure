@@ -69,3 +69,15 @@ variable "required_code_scanning_tools" {
   }))
   default = []
 }
+
+variable "can_approve_pull_request_reviews" {
+  description = "Whether GitHub Actions workflows are permitted to approve pull request reviews (creates github_workflow_repository_permissions when true)"
+  type        = bool
+  default     = false
+}
+
+variable "default_workflow_permissions" {
+  description = "Default permissions granted to the GITHUB_TOKEN when running workflows (read or write); used when can_approve_pull_request_reviews is true"
+  type        = string
+  default     = "read"
+}

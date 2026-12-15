@@ -44,8 +44,9 @@ module "branch_protection_rwd_infrastructure_diagram" {
 module "ruleset_rwd_infrastructure_diagram" {
   source = "../../../modules/github/github-repository-ruleset"
 
-  name       = "ci-and-codeql-protection"
-  repository = module.rwd_infrastructure_diagram.repository_name
+  name                             = "ci-and-codeql-protection"
+  repository                       = module.rwd_infrastructure_diagram.repository_name
+  can_approve_pull_request_reviews = true
 
   required_status_check_contexts = [
     "Backend (.NET 10)",

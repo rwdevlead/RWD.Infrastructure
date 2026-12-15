@@ -60,3 +60,11 @@ resource "github_repository_ruleset" "this" {
     }
   }
 }
+
+resource "github_workflow_repository_permissions" "this" {
+  count = var.can_approve_pull_request_reviews ? 1 : 0
+
+  repository                       = var.repository
+  default_workflow_permissions     = var.default_workflow_permissions
+  can_approve_pull_request_reviews = var.can_approve_pull_request_reviews
+}
