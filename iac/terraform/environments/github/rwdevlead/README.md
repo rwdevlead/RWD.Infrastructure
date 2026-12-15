@@ -18,7 +18,6 @@ The organization maintains repositories for different purposes:
 
 - **rwd-agents** - Shared AI agents guidance and developer tooling
 - **rwd-graphics** - Graphics and branding assets
-- **rwd-infrastructure-diagram** - Infrastructure topology diagrams and documentation
 - **rwd-numpicker** - Number selection utility
 - **rwd-poker-clock** - Poker tournament clock timer application
 - **rwd-web-react** - React-based web applications
@@ -179,7 +178,6 @@ rwdevlead/
 ├── variables.tf                     # Input variables (Infisical credentials)
 ├── rwd-agents.tf                    # Shared agents guidance repository & CODEOWNERS
 ├── rwd-graphics.tf                  # Graphics/branding repository & CODEOWNERS
-├── rwd-infrastructure-diagram.tf    # Infrastructure diagrams repository & CODEOWNERS
 ├── rwd-numpicker.tf                 # Num picker utility repository & CODEOWNERS
 ├── rwd-poker-clock.tf               # Poker clock utility repository & CODEOWNERS
 ├── rwd-web-react.tf                 # React web repository & CODEOWNERS
