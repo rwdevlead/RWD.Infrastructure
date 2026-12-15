@@ -11,7 +11,7 @@ resource "github_repository" "this" {
   auto_init              = var.auto_init
   has_discussions        = var.has_discussions
   delete_branch_on_merge = true
-  vulnerability_alerts   = true
+  vulnerability_alerts   = !var.archived
   archive_on_destroy     = false
 }
 
