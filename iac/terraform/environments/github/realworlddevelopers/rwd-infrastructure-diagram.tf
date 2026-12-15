@@ -5,7 +5,7 @@ module "rwd_infrastructure_diagram" {
   description     = "Network Utility for Infrastructure - ${local.managed_by}"
   visibility      = "public"
 
-  topics          = ["dotnet", "reactjs", "vite", "utility", "sqlite"]
+  topics          = ["dotnet", "reactjs", "vite", "utility", "sqlite", "docker"]
   has_issues      = local.repo_features.has_issues
   has_projects    = local.repo_features.has_projects
   has_wiki        = local.repo_features.has_wiki
@@ -39,4 +39,27 @@ module "branch_protection_rwd_infrastructure_diagram" {
 
   # Require CODEOWNERS file before enabling require_code_owner_reviews on the branch
   depends_on = [module.codeowners_rwd_infrastructure_diagram]
+}
+
+module "ruleset_rwd_infrastructure_diagram" {
+  source = "../../../modules/github/github-repository-ruleset"
+
+  name       = "ci-and-codeql-protection"
+  repository = module.rwd_infrastructure_diagram.repository_name
+
+  required_status_check_contexts = [
+    "Backend (.NET 10)",
+    "Frontend (React + Vite)",
+    "Docker Build Check",
+  ]
+
+  required_code_scanning_tools = [
+    {
+      tool                      = "CodeQL"
+      alerts_threshold          = "errors"
+      security_alerts_threshold = "high_or_higher"
+    }
+  ]
+
+  depends_on = [module.rwd_infrastructure_diagram]
 }
