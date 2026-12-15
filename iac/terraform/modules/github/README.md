@@ -78,6 +78,32 @@ Configures GitHub branch protection rules for repositories.
 
 ---
 
+### [github-repository-ruleset](./github-repository-ruleset/)
+
+Configures additive GitHub repository rulesets for branches (required CI status checks, CodeQL code-scanning thresholds, and explicit admin bypass).
+
+**Features:**
+
+- Targets `~DEFAULT_BRANCH` (or custom refs) with configurable enforcement
+- Strict required CI status checks
+- CodeQL (`required_code_scanning`) alert and security severity gating
+- Explicit `bypass_actors` support (defaults to Repository Admin role)
+
+**Key Variables:**
+
+- `name` - Name of the repository ruleset
+- `repository` - Name of the GitHub repository (without owner prefix)
+- `required_status_check_contexts` - List of required status check context names
+- `required_code_scanning_tools` - List of code scanning tools and alert thresholds
+- `bypass_actors` - Actors permitted to bypass the ruleset
+
+**Outputs:**
+
+- `ruleset_id` - Numeric ID of the repository ruleset
+- `id` - Terraform resource ID of the repository ruleset
+
+---
+
 ### [github-codeowners](./github-codeowners/)
 
 Manages CODEOWNERS files in GitHub repositories.
