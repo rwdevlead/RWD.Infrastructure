@@ -11,7 +11,7 @@ Manages the **Real World Developers** GitHub organization.
 **Configuration:**
 
 - Organization: `realworlddevelopers`
-- Repositories: Developer utility toolbox packages (`rwd-toolbox-*`), `rwd-infrastructure-diagram`
+- Repositories: Developer utility toolbox packages (`rwd-toolbox-*`), `rwd-infrastructure-diagram`, `rwd-poker-clock`
 - Teams: Development, admin, and owner teams
 - Access Control: Branch protection and automated CODEOWNERS management
 
@@ -31,7 +31,7 @@ Manages the **RWD Leadership** GitHub organization.
 
 - Organization: `rwdevlead`
 - Focus: Shared developer tooling, web apps, and utility projects
-- Repositories: `rwd-agents`, `rwd-graphics`, `rwd-numpicker`, `rwd-poker-clock`, `rwd-web-react`, `winemakerssofter`
+- Repositories: `rwd-agents`, `rwd-graphics`, `rwd-numpicker`, `rwd-web-react`, `winemakerssofter`
 - Teams: Admin, owner, and maintainer teams
 - Access Control: Strict branch protection and code review requirements
 

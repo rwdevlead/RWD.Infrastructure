@@ -18,6 +18,7 @@ The organization maintains repositories across several categories:
 A collection of developer utility tools:
 
 - **rwd-infrastructure-diagram** - Infrastructure topology diagrams and documentation
+- **rwd-poker-clock** - Poker tournament clock timer application
 - **rwd-toolbox-address-parser** - Address parsing utility
 - **rwd-toolbox-conversion** - Unit and format conversion tool
 - **rwd-toolbox-logging** - Logging utilities
@@ -171,6 +172,7 @@ realworlddevelopers/
 ├── providers.tf                     # Provider setups (Infisical, GitHub, HCP cloud)
 ├── variables.tf                     # Input variables (Infisical credentials)
 ├── rwd-infrastructure-diagram.tf    # Infrastructure diagrams repository & CODEOWNERS
+├── rwd-poker-clock.tf               # Poker clock utility repository & CODEOWNERS
 ├── rwd-toolbox-address-parser.tf    # Address parser repository & CODEOWNERS
 ├── rwd-toolbox-conversion.tf        # Conversion utility repository & CODEOWNERS
 ├── rwd-toolbox-logging.tf           # Logging utility repository & CODEOWNERS
