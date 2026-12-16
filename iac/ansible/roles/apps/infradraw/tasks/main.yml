@@ -1,0 +1,61 @@
+---
+- name: Ensure InfraDraw directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: docker
+    mode: "0775"
+  loop:
+    - "{{ infradraw_base_dir }}"
+    - "{{ infradraw_data_dir }}"
+
+- name: Render InfraDraw docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ infradraw_base_dir }}/docker-compose.yml"
+    owner: root
+    group: docker
+    mode: "0644"
+  notify: Restart InfraDraw
+
+- name: Deploy InfraDraw via Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ infradraw_base_dir }}"
+    state: present
+    pull: always
+  # Keep check_mode disabled defensively alongside the when-guard so container startup never runs in dry-run
+  check_mode: false
+  when: not ansible_check_mode
+
+- name: Wait for InfraDraw container to be running
+  community.docker.docker_container_info:
+    name: "{{ infradraw.container }}"
+  register: infradraw_container_info
+  until:
+    - infradraw_container_info.container is not none
+    - infradraw_container_info.container.State is defined
+    - infradraw_container_info.container.State.Running | default(false)
+  retries: 15
+  delay: 5
+  check_mode: false
+  when: not ansible_check_mode
+
+- name: Assert InfraDraw container is running
+  ansible.builtin.assert:
+    that:
+      - infradraw_container_info.container.State.Running
+    fail_msg: "Container {{ infradraw.container }} failed to reach running state."
+  when: not ansible_check_mode
+
+- name: Verify InfraDraw HTTP endpoint responds
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ infradraw.port }}"
+    status_code: 200
+  register: infradraw_health
+  retries: 10
+  delay: 3
+  until: infradraw_health.status == 200
+  # Skip endpoint polling in --check mode since the container is not started during dry-runs
+  check_mode: false
+  when: not ansible_check_mode

@@ -1,0 +1,6 @@
+---
+infradraw_image: "ghcr.io/realworlddevelopers/rwd.infrastructure.diagram"
+infradraw_tag: "latest"
+
+infradraw_base_dir: "{{ docker_base_dir }}/{{ infradraw.container }}"
+infradraw_data_dir: "{{ docker_base_mnt }}/{{ infradraw.container }}"

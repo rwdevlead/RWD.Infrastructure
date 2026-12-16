@@ -147,6 +147,7 @@ make portainer-check       && make portainer
 make portainer-agent-check && make portainer-agent
 make homarr-check          && make homarr
 make uptime-kuma-check     && make uptime-kuma
+make infradraw-check       && make infradraw
 make pulse-check           && make pulse
 make watchtower-check      && make watchtower
 ```

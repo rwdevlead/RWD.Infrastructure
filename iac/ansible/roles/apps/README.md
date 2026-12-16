@@ -16,6 +16,7 @@ Roles under `iac/ansible/roles/apps/` deploy containerized services onto `docker
 | `apps/portainer_agent` | `portainer_agents` (`prod-docker-01`) | `/ansible/portainer` | `make portainer-agent-check` / `make portainer-agent` | [README](portainer_agent/README.md) |
 | `apps/homarr` | `homarr` (`dev-docker-02`) | `/ansible/homarr` | `make homarr-check` / `make homarr` | [README](homarr/README.md) |
 | `apps/uptime_kuma` | `uptime_kuma` (`prod-docker-01`) | — | `make uptime-kuma-check` / `make uptime-kuma` | [README](uptime_kuma/README.md) |
+| `apps/infradraw` | `infradraw` (`prod-docker-01`) | — | `make infradraw-check` / `make infradraw` | [README](infradraw/README.md) |
 | `apps/pulse` | `pulse` (`dev-docker-02`) | — | `make pulse-check` / `make pulse` | [README](pulse/README.md) |
 | `apps/watchtower` | `docker_hosts` | `/ansible/watchtower` | `make watchtower-check` / `make watchtower` | [README](watchtower/README.md) |
 

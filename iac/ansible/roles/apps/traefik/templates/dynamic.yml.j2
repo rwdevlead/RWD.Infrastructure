@@ -75,6 +75,19 @@ http:
         domains:
           - main: "uptime-kuma-p01.local.rwdevs.com"
       service: "uptime-kuma-prod-service"
+    infradraw-prod:
+      entryPoints:
+        - "web"
+        - "websecure"
+      rule: "Host(`{{ infradraw.domain }}`)"
+      middlewares:
+        - https-redirectscheme
+        - default-headers
+      tls:
+        certResolver: "{{ traefik_acme_resolver }}"
+        domains:
+          - main: "{{ infradraw.domain }}"
+      service: "infradraw-prod-service"
     ha-router:
       entryPoints:
         - "websecure"
@@ -97,6 +110,10 @@ http:
       loadBalancer:
         servers:
           - url: "http://{{ vms['prod-docker-01'].ip }}:3001"
+    infradraw-prod-service:
+      loadBalancer:
+        servers:
+          - url: "http://{{ vms['prod-docker-01'].ip }}:{{ infradraw.port }}"
     ha-service:
       loadBalancer:
         servers:

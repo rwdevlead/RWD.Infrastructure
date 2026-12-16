@@ -1,0 +1,7 @@
+---
+- name: Deploy InfraDraw
+  hosts: infradraw
+  become: true
+  roles:
+    - role: apps/infradraw
+    - role: docker/image_cleanup
