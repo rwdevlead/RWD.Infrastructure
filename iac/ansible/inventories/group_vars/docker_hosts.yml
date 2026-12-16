@@ -111,6 +111,11 @@ uptime_kuma:
   domain: "uptime-kuma-p01.local.rwdevs.com"
   port: 3001
 
+infradraw:
+  container: infradraw-p01
+  domain: "infradraw-p01.local.rwdevs.com"
+  port: 8080
+
 pulse_instance:
   container: pulse-d02
   domain: "pulse-d02.local.rwdevs.com"

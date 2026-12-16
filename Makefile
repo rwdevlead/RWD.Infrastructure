@@ -10,6 +10,7 @@
 	traefik traefik-check \
 	mailrise mailrise-check \
 	pihole pihole-check \
+	infradraw infradraw-check \
 	watchtower watchtower-check \
 	truenas truenas-check \
 	ups-nut ups-nut-check \
@@ -274,6 +275,15 @@ uptime-kuma-check: ## Dry-run: Review Uptime Kuma dashboard deployment
 
 uptime-kuma: ## Deploy Uptime Kuma dashboard service
 	ansible-playbook iac/ansible/playbooks/uptime_kuma.yml \
+		-i iac/ansible/inventories/hosts.yml
+
+infradraw-check: ## Dry-run: Review InfraDraw topology dashboard deployment
+	ansible-playbook iac/ansible/playbooks/infradraw.yml \
+		-i iac/ansible/inventories/hosts.yml \
+		--check --diff
+
+infradraw: ## Deploy InfraDraw topology dashboard service
+	ansible-playbook iac/ansible/playbooks/infradraw.yml \
 		-i iac/ansible/inventories/hosts.yml
 
 pulse-check: ## Dry-run: Review Pulse dashboard deployment

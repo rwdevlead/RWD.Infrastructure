@@ -21,6 +21,7 @@ All playbooks live in `iac/ansible/playbooks/` and are mapped to `make <target>-
 | [portainer_agent.yml](portainer_agent.yml) | `portainer_agents` | `hosts.yml` | `infisical_secrets`, `apps/portainer_agent` | `/ansible/portainer` | `make portainer-agent-check` / `make portainer-agent` |
 | [homarr.yml](homarr.yml) | `homarr` | `hosts.yml` | `infisical_secrets`, `apps/homarr` | `/ansible/homarr` | `make homarr-check` / `make homarr` |
 | [uptime_kuma.yml](uptime_kuma.yml) | `uptime_kuma` | `hosts.yml` | `apps/uptime_kuma` | — | `make uptime-kuma-check` / `make uptime-kuma` |
+| [infradraw.yml](infradraw.yml) | `infradraw` | `hosts.yml` | `apps/infradraw`, `docker/image_cleanup` | — | `make infradraw-check` / `make infradraw` |
 | [pulse.yml](pulse.yml) | `pulse` | `hosts.yml` | `apps/pulse` | — | `make pulse-check` / `make pulse` |
 | [watchtower.yml](watchtower.yml) | `docker_hosts` | `hosts.yml` | `infisical_secrets`, `apps/watchtower`, `docker/image_cleanup` | `/ansible/watchtower` | `make watchtower-check` / `make watchtower` |
 | [deploy_nas_storage.yml](deploy_nas_storage.yml) | `truenas_hosts` | `truenas.yml` | `truenas/nas_config` (`gather_facts: false`, inline `pool_name`/`datasets`) | — | `make truenas-check` / `make truenas` |

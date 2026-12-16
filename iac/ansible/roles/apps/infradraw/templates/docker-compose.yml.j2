@@ -1,0 +1,20 @@
+services:
+  infradraw:
+    image: {{ infradraw_image }}:{{ infradraw_tag }}
+    container_name: {{ infradraw.container }}
+    restart: unless-stopped
+    ports:
+      - "{{ infradraw.port }}:8080"
+    environment:
+      - DATABASE_URL=sqlite:///data/homelab-hub.db
+      - ASPNETCORE_ENVIRONMENT=Production
+      - TZ={{ shared_timezone }}
+    volumes:
+      - "{{ infradraw_data_dir }}:/data"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
