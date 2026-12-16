@@ -40,3 +40,25 @@ module "branch_protection_rwd_poker_clock" {
   # Require CODEOWNERS file before enabling require_code_owner_reviews on the branch
   depends_on = [module.codeowners_rwd_poker_clock]
 }
+
+module "ruleset_rwd_poker_clock" {
+  source = "../../../modules/github/github-repository-ruleset"
+
+  name                             = "ci-and-codeql-protection"
+  repository                       = module.rwd_poker_clock.repository_name
+  can_approve_pull_request_reviews = true
+
+  required_status_check_contexts = [
+    "Audit, Lint, Test & Build",
+  ]
+
+  required_code_scanning_tools = [
+    {
+      tool                      = "CodeQL"
+      alerts_threshold          = "errors"
+      security_alerts_threshold = "high_or_higher"
+    }
+  ]
+
+  depends_on = [module.rwd_poker_clock]
+}
