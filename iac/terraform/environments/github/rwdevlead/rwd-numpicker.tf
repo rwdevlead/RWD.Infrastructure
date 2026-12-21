@@ -1,7 +1,7 @@
 module "rwd_numpicker" {
   source = "../../../modules/github/github-repository"
 
-  repository_name = "NumPicker"
+  repository_name = "RWD.NumPicker"
   description     = "Just a fun lottery number picker - ${local.managed_by}"
   visibility      = "public"
 
