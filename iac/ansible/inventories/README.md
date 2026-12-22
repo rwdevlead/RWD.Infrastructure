@@ -18,6 +18,7 @@ Primary inventory for Docker hosts and the Proxmox cluster:
 | `homarr` | `dev-docker-02` | Inherited from `docker_hosts` | Homarr dashboard host |
 | `uptime_kuma` | `prod-docker-01` | Inherited from `docker_hosts` | Uptime Kuma monitoring host |
 | `infradraw` | `prod-docker-01` | Inherited from `docker_hosts` | InfraDraw topology dashboard host |
+| `numpicker` | `dev-docker-02` | Inherited from `docker_hosts` | NumPicker application host |
 | `pulse` | `dev-docker-02` | Inherited from `docker_hosts` | Pulse Proxmox/Docker monitor host |
 | `proxmox_cluster` | `pve-d01`, `pve-p01`, `proxmox` | `proxmox_nodes[host].ip` | Proxmox VE nodes for UPS/NUT orchestration |
 
@@ -45,7 +46,7 @@ Applies to every host across all inventories. Dynamically loads `iac/shared/infr
 Configuration shared across `docker_hosts`:
 - **System & Security:** `ansible_user: ka8kgj`, `shared_timezone`, `security_fail2ban_enabled`, `security_sysctl_enabled`, `security_firewall_enabled`, `ssh_port`.
 - **Docker & Storage:** `shared_docker_api_version`, `shared_docker_network` (`traefik`), `docker_base_dir` (`/opt/docker`), `docker_base_mnt` (`/mnt/docker`), `docker_users`, and `nfs_mounts` (pointing to `vms['dev-truenas-01'].ip:/mnt/tank/docker/{{ inventory_hostname }}`).
-- **Service Topology:** `pihole_instances`, `nebula_sync_*` (including `uptime_kuma_nebula_push_url_*` using `${NEBULA_PUSH_TOKEN}` interpolated via `nebula-sync/.env`), `traefik_instance`, `proxmox_instances`, `watchtower_instances`, `portainer_instance`, `portainer_agents`, `mailrise`, `truenas`, `homarr`, `homeassistant`, `uptime_kuma`, `infradraw`, and `pulse_instance`.
+- **Service Topology:** `pihole_instances`, `nebula_sync_*` (including `uptime_kuma_nebula_push_url_*` using `${NEBULA_PUSH_TOKEN}` interpolated via `nebula-sync/.env`), `traefik_instance`, `proxmox_instances`, `watchtower_instances`, `portainer_instance`, `portainer_agents`, `mailrise`, `truenas`, `homarr`, `homeassistant`, `uptime_kuma`, `infradraw`, `numpicker`, and `pulse_instance`.
 
 ### [group_vars/proxmox_cluster.yml](group_vars/proxmox_cluster.yml)
 

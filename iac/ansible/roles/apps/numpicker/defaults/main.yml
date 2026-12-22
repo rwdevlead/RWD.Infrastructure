@@ -1,0 +1,5 @@
+---
+numpicker_image: "ghcr.io/realworlddevelopers/rwd.numpicker"
+numpicker_tag: "latest"
+
+numpicker_base_dir: "{{ docker_base_dir }}/{{ numpicker.container }}"

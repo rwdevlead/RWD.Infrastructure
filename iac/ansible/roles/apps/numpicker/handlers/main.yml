@@ -1,0 +1,6 @@
+---
+- name: Restart NumPicker
+  community.docker.docker_compose_v2:
+    project_src: "{{ numpicker_base_dir }}"
+    state: restarted
+  when: not ansible_check_mode

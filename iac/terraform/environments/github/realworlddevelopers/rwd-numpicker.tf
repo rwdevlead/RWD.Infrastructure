@@ -5,7 +5,7 @@ module "rwd_numpicker" {
   description     = "Just a fun lottery number picker - ${local.managed_by}"
   visibility      = "public"
 
-  topics          = ["mvc"]
+  topics          = ["dotnet", "reactjs", "typescript", "vite", "docker", "app"]
   has_issues      = local.repo_features.has_issues
   has_projects    = local.repo_features.has_projects
   has_wiki        = local.repo_features.has_wiki
@@ -13,7 +13,7 @@ module "rwd_numpicker" {
   has_discussions = local.repo_features.has_discussions
 }
 
-module "codeowners_numpicker" {
+module "codeowners_rwd_numpicker" {
   source = "../../../modules/github/github-codeowners"
 
   repository   = module.rwd_numpicker.repository_name
@@ -25,7 +25,7 @@ module "codeowners_numpicker" {
   depends_on = [module.rwd_numpicker]
 }
 
-module "branch_protection_numpicker" {
+module "branch_protection_rwd_numpicker" {
   source = "../../../modules/github/github-branch-protection"
 
   repository_id = module.rwd_numpicker.repository_id
@@ -38,5 +38,5 @@ module "branch_protection_numpicker" {
   required_approving_review_count = local.branch_protection_settings.required_approving_review_count
 
   # Require CODEOWNERS file before enabling require_code_owner_reviews on the branch
-  depends_on = [module.codeowners_numpicker]
+  depends_on = [module.codeowners_rwd_numpicker]
 }

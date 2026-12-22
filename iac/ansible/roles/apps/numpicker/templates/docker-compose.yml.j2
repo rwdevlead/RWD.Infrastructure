@@ -1,0 +1,21 @@
+services:
+  numpicker:
+    image: {{ numpicker_image }}:{{ numpicker_tag }}
+    container_name: {{ numpicker.container }}
+    restart: unless-stopped
+    ports:
+      - "{{ numpicker.port }}:8080"
+    env_file:
+      - .env
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - NumPicker__Soda__AppToken=${SODA_APP_TOKEN:-}
+      - TZ={{ shared_timezone }}
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
