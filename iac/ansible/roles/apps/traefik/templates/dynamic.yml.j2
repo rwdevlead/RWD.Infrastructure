@@ -88,6 +88,19 @@ http:
         domains:
           - main: "{{ infradraw.domain }}"
       service: "infradraw-prod-service"
+    numpicker-dev:
+      entryPoints:
+        - "web"
+        - "websecure"
+      rule: "Host(`{{ numpicker.domain }}`)"
+      middlewares:
+        - https-redirectscheme
+        - default-headers
+      tls:
+        certResolver: "{{ traefik_acme_resolver }}"
+        domains:
+          - main: "{{ numpicker.domain }}"
+      service: "numpicker-dev-service"
     ha-router:
       entryPoints:
         - "websecure"
@@ -114,6 +127,10 @@ http:
       loadBalancer:
         servers:
           - url: "http://{{ vms['prod-docker-01'].ip }}:{{ infradraw.port }}"
+    numpicker-dev-service:
+      loadBalancer:
+        servers:
+          - url: "http://{{ vms['dev-docker-02'].ip }}:{{ numpicker.port }}"
     ha-service:
       loadBalancer:
         servers:

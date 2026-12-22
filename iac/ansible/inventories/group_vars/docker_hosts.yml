@@ -116,6 +116,11 @@ infradraw:
   domain: "infradraw-p01.local.rwdevs.com"
   port: 8080
 
+numpicker:
+  container: numpicker-d02
+  domain: "numpicker-d02.local.rwdevs.com"
+  port: 8083
+
 pulse_instance:
   container: pulse-d02
   domain: "pulse-d02.local.rwdevs.com"

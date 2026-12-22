@@ -22,6 +22,7 @@ All playbooks live in `iac/ansible/playbooks/` and are mapped to `make <target>-
 | [homarr.yml](homarr.yml) | `homarr` | `hosts.yml` | `infisical_secrets`, `apps/homarr` | `/ansible/homarr` | `make homarr-check` / `make homarr` |
 | [uptime_kuma.yml](uptime_kuma.yml) | `uptime_kuma` | `hosts.yml` | `apps/uptime_kuma` | — | `make uptime-kuma-check` / `make uptime-kuma` |
 | [infradraw.yml](infradraw.yml) | `infradraw` | `hosts.yml` | `apps/infradraw`, `docker/image_cleanup` | — | `make infradraw-check` / `make infradraw` |
+| [numpicker.yml](numpicker.yml) | `numpicker` | `hosts.yml` | `infisical_secrets`, `apps/numpicker`, `docker/image_cleanup` | `/ansible/numpicker` | `make numpicker-check` / `make numpicker` |
 | [pulse.yml](pulse.yml) | `pulse` | `hosts.yml` | `apps/pulse` | — | `make pulse-check` / `make pulse` |
 | [watchtower.yml](watchtower.yml) | `docker_hosts` | `hosts.yml` | `infisical_secrets`, `apps/watchtower`, `docker/image_cleanup` | `/ansible/watchtower` | `make watchtower-check` / `make watchtower` |
 | [deploy_nas_storage.yml](deploy_nas_storage.yml) | `truenas_hosts` | `truenas.yml` | `truenas/nas_config` (`gather_facts: false`, inline `pool_name`/`datasets`) | — | `make truenas-check` / `make truenas` |

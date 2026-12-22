@@ -1,0 +1,11 @@
+---
+- name: Deploy NumPicker
+  hosts: numpicker
+  become: true
+  vars:
+    infisical_secret_paths:
+      - "/ansible/numpicker"
+  roles:
+    - infisical_secrets
+    - apps/numpicker
+    - docker/image_cleanup
