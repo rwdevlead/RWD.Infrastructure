@@ -1,0 +1,7 @@
+---
+- name: Deploy n8n
+  hosts: n8n
+  become: true
+  roles:
+    - role: apps/n8n
+    - role: docker/image_cleanup

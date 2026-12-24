@@ -88,6 +88,19 @@ http:
         domains:
           - main: "{{ infradraw.domain }}"
       service: "infradraw-prod-service"
+    n8n-prod:
+      entryPoints:
+        - "web"
+        - "websecure"
+      rule: "Host(`{{ n8n.domain }}`)"
+      middlewares:
+        - https-redirectscheme
+        - default-headers
+      tls:
+        certResolver: "{{ traefik_acme_resolver }}"
+        domains:
+          - main: "{{ n8n.domain }}"
+      service: "n8n-prod-service"
     numpicker-dev:
       entryPoints:
         - "web"
@@ -127,6 +140,10 @@ http:
       loadBalancer:
         servers:
           - url: "http://{{ vms['prod-docker-01'].ip }}:{{ infradraw.port }}"
+    n8n-prod-service:
+      loadBalancer:
+        servers:
+          - url: "http://{{ vms['prod-docker-01'].ip }}:{{ n8n.port }}"
     numpicker-dev-service:
       loadBalancer:
         servers:

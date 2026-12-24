@@ -69,6 +69,7 @@ Category overview: [apps/README.md](apps/README.md)
 | `apps/homarr` | Homelab dashboard | [README](apps/homarr/README.md) |
 | `apps/uptime_kuma` | Service uptime and push monitoring dashboard | [README](apps/uptime_kuma/README.md) |
 | `apps/infradraw` | Infrastructure inventory and topology diagram dashboard | [README](apps/infradraw/README.md) |
+| `apps/n8n` | Workflow automation platform (Community Edition) | [README](apps/n8n/README.md) |
 | `apps/numpicker` | Lottery number picker application | [README](apps/numpicker/README.md) |
 | `apps/pulse` | Proxmox and Docker monitoring dashboard | [README](apps/pulse/README.md) |
 | `apps/watchtower` | Automated container image update monitor | [README](apps/watchtower/README.md) |

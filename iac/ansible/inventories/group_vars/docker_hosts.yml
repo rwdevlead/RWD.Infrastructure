@@ -116,6 +116,11 @@ infradraw:
   domain: "infradraw-p01.local.rwdevs.com"
   port: 8080
 
+n8n:
+  container: n8n-p01
+  domain: "n8n-p01.local.rwdevs.com"
+  port: 5678
+
 numpicker:
   container: numpicker-d02
   domain: "numpicker-d02.local.rwdevs.com"

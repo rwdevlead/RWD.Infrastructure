@@ -1,0 +1,6 @@
+---
+n8n_image: "n8nio/n8n"
+n8n_tag: "3.7.6"
+
+n8n_base_dir: "{{ docker_base_dir }}/{{ n8n.container }}"
+n8n_data_dir: "{{ docker_base_mnt }}/{{ n8n.container }}"
