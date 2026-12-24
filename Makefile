@@ -11,6 +11,7 @@
 	mailrise mailrise-check \
 	pihole pihole-check \
 	infradraw infradraw-check \
+	n8n n8n-check \
 	numpicker numpicker-check \
 	watchtower watchtower-check \
 	truenas truenas-check \
@@ -285,6 +286,15 @@ infradraw-check: ## Dry-run: Review InfraDraw topology dashboard deployment
 
 infradraw: ## Deploy InfraDraw topology dashboard service
 	ansible-playbook iac/ansible/playbooks/infradraw.yml \
+		-i iac/ansible/inventories/hosts.yml
+
+n8n-check: ## Dry-run: Review n8n workflow automation deployment
+	ansible-playbook iac/ansible/playbooks/n8n.yml \
+		-i iac/ansible/inventories/hosts.yml \
+		--check --diff
+
+n8n: ## Deploy n8n workflow automation service
+	ansible-playbook iac/ansible/playbooks/n8n.yml \
 		-i iac/ansible/inventories/hosts.yml
 
 numpicker-check: ## Dry-run: Review NumPicker application deployment
