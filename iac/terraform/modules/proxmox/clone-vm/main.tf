@@ -34,7 +34,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_clone" {
 
 
   cpu {
-    type  = "x86-64-v2-AES"
+    type  = var.vm_cpu_type
     cores = var.vm_cores
   }
 

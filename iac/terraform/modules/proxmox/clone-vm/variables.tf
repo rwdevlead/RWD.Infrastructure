@@ -86,6 +86,12 @@ variable "vm_cores" {
   default     = 2
 }
 
+variable "vm_cpu_type" {
+  type        = string
+  description = "CPU type for VM (e.g., host, x86-64-v2-AES) [default is x86-64-v2-AES]"
+  default     = "x86-64-v2-AES"
+}
+
 variable "vm_memory_min" {
   type        = number
   description = "Minimum floating memory for VM in MiB [default is 2048]"

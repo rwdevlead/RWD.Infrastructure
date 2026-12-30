@@ -51,7 +51,8 @@ module "Dev_Docker_02" {
   vm_username = var.default_username
   vm_password = var.default_password
 
-  vm_cores = 2
+  vm_cores    = 2
+  vm_cpu_type = "host"
 
   efi_storage_id = "local-zfs"
   vm_os          = "l26"
