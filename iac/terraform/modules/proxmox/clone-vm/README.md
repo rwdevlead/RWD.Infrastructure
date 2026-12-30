@@ -69,6 +69,7 @@ module "dev_docker" {
 | vm_username            | Cloud-init username                 | `string` | n/a                 | no       |
 | vm_password            | Cloud-init password                 | `string` | n/a                 | no       |
 | vm_cores               | Number of CPU cores                 | `number` | `2`                 | no       |
+| vm_cpu_type            | CPU type for VM                     | `string` | `"x86-64-v2-AES"`   | no       |
 | vm_memory_min          | Minimum memory in MB                | `number` | `2048`              | no       |
 | vm_memory_max          | Maximum memory in MB (0 = no limit) | `number` | `0`                 | no       |
 | vm_description         | VM description                      | `string` | `"Virtual Machine"` | no       |
