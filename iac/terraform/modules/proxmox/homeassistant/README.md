@@ -45,6 +45,7 @@ module "homeassistant" {
 - Guest agent is enabled for IP address retrieval
 - UEFI boot recommended for better hardware support
 - QEMU Q35 machine type for modern features
+- Memory is configured as fixed (`dedicated = var.vm_memory`, ballooning disabled) and is recommended to remain off for future Home Assistant VMs (changing ballooning on an existing VM requires a full stop and start in Proxmox)
 
 ## Inputs
 

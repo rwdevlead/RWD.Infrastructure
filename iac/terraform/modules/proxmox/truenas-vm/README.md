@@ -41,3 +41,7 @@ After `terraform apply`, access the Proxmox console to complete the TrueNAS inst
 ## Networking Note
 
 This module does not inject networking via Cloud-Init to avoid conflicts with the TrueNAS configuration database. Static IPs must be set manually in the TrueNAS UI.
+
+## Memory / Ballooning Note
+
+Memory ballooning is recommended **off** (`vm_memory_min = 0`, which sets `floating = 0` in Proxmox) for TrueNAS VMs so ZFS ARC memory management is not disrupted by host ballooning. Changing this setting on an existing VM requires a full VM stop and start in Proxmox.

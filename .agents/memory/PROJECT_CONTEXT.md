@@ -20,6 +20,8 @@
   - Terraform operations must exclusively be executed via `Makefile` commands (`make init`, `make plan`, `make apply`, `make validate`, `make fmt`), never through raw `terraform` CLI invocations.
   - HCP Terraform State Authentication vs Infisical: Remote state connections to HCP Terraform (Terraform Cloud) require a user API token acquired locally via `terraform login` (stored in `~/.terraform.d/credentials.tfrc.json`). This HCP state connection token is NOT stored in Infisical. Infisical manages all other infrastructure variables and secrets (GitHub tokens, Proxmox credentials, API tokens, SSH keys, etc.).
   - Home Assistant Module Architecture: The current `homeassistant` module embeds local image uploading (`haos_ova-16.3.img`). When refactoring for multi-VM instantiation in the future, decouple image management by parameterizing `image_file_id` (pointing to `local:iso/haos_ova-16.3.img` on Proxmox) or using `proxmox_virtual_environment_download_file` to prevent local file dependencies and datastore name collisions.
+  - TrueNAS VM Memory: Disable memory ballooning (`floating = 0` / `vm_memory_min = 0`) on future TrueNAS VMs so ZFS ARC memory management is not disrupted by host ballooning.
+  - Home Assistant VM Memory: Keep memory ballooning disabled (fixed `dedicated` memory with no `floating` allocation, as currently configured) on future Home Assistant VMs.
   - GitHub Repository Topics: Whenever modifying Terraform definitions or code for a GitHub repository, review its `topics` against the repository's actual stack and sibling repos, and suggest updates if they are sparse or out of date.
 
 ## 4. Domain & Data Concepts
