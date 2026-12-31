@@ -60,7 +60,7 @@ module "Prod_Docker_01" {
   vm_machine     = "q35"
 
   vm_memory_max = 8192
-  vm_memory_min = 4096
+  vm_memory_min = 8192
 
   disk_interface  = "virtio0"
   disk_size       = 40

@@ -59,7 +59,7 @@ module "Dev_Docker_02" {
   vm_bios        = "ovmf"
   vm_machine     = "q35"
 
-  vm_memory_max = 8192
+  vm_memory_max = 4096
   vm_memory_min = 4096
 
   disk_interface  = "virtio0"
